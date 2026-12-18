@@ -1,15 +1,30 @@
 =================== Instructions ===================
 
+===============================================================================================
 ====== 1. Go to the project folder
+===============================================================================================
+
 cd '/Users/chamodhperera/Documents/Ultimate Data Science and AI Engineering 3.0/Level 2/Python Project- Day 32, Day 33, Day 34/Document-Manager'
 
+
+
+===============================================================================================
 ====== 2. Create Empty Repository in Github
+
 https://github.com/Kaveenk/Document-Manager
+===============================================================================================
 
+
+===============================================================================================
 ====== 3. Initialization git on the project folder to track
-git init
 
+git init
+===============================================================================================
+
+
+===============================================================================================
 ====== 4. Continue with git commands
+===============================================================================================
 
 # git add . stages all new, modified, and deleted files in your current directory
 # (and its subdirectories) so they are ready to be saved in your next commit.
@@ -39,3 +54,33 @@ git branch: Manages branches in your local repository.
 --------------------------------------------------------------------
 git branch -M main
 --------------------------------------------------------------------
+
+# git remote add origin [https://github.com/Kaveenk/Document-Manager.git](https://github.com/Kaveenk/Document-Manager.git) 
+# links your local Git repository to a remote repository on GitHub and gives that connection the nickname origin.
+
+# Breakdown
+# git remote add: Registers a new remote repository reference in your local Git config.
+
+# origin: The conventional shorthand name for your primary remote repository (so you can run git push origin main instead of typing the full URL every time).
+
+# [https://github.com/Kaveenk/Document-Manager.git](https://github.com/Kaveenk/Document-Manager.git): 
+# The URL of the remote repository.
+
+### What It Does (and Doesn't Do)
+Does: Saves the URL in .git/config so future push, pull, and fetch commands know where to talk.
+
+### Doesn't: Upload any commits or download any files yet. You still need a push command (such as git push -u origin main) to send your local first commit.
+
+Common Follow-Ups
+Verify it: Run git remote -v to confirm origin points to the right fetch/push URLs.
+
+Fix a typo: Run git remote set-url origin <new-url> if you pasted the wrong address.
+
+First upload: Run git push -u origin main to push your branch and set upstream tracking.
+
+-----------------------------------------------------------------------
+git remote add origin https://github.com/Kaveenk/Document-Manager.git
+-----------------------------------------------------------------------
+
+# git push -u origin main uploads your local main branch commits to the origin remote repository 
+# and links your local main branch to track origin/main, so future pushes and pulls don't need the branch name repeated.
