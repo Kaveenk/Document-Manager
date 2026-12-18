@@ -1,0 +1,12 @@
+=================== Instructions ===================
+
+====== 1. Go to the project folder
+cd '/Users/chamodhperera/Documents/Ultimate Data Science and AI Engineering 3.0/Level 2/Python Project- Day 32, Day 33, Day 34/Document-Manager'
+
+====== 2. Create Empty Repository in Github
+https://github.com/Kaveenk/Document-Manager
+
+====== 3. Initialization git on the project folder to track
+git init
+
+====== 4. Continue with git commands
