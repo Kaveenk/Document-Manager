@@ -10,3 +10,32 @@ https://github.com/Kaveenk/Document-Manager
 git init
 
 ====== 4. Continue with git commands
+
+# git add . stages all new, modified, and deleted files in your current directory
+# (and its subdirectories) so they are ready to be saved in your next commit.
+
+# git commit -m "first commit" saves all your staged changes into your local repository's 
+# history as a permanent snapshot, labeled with the message "first commit".
+
+--------------------------------------------------------------------
+git add . && git commit -m 'first commit'
+--------------------------------------------------------------------
+
+# git branch -M main renames your current Git branch to main, 
+# overwriting any existing branch named main without asking for confirmation.
+
+# Breakdown
+git branch: Manages branches in your local repository.
+
+# -M: Shorthand for --move --force. 
+# It moves (renames) the currently checked-out branch and forces the rename even if a branch with the target name already exists.
+
+# main: The new branch name.
+
+# Why You Usually See It
+# It’s commonly used when initializing a new repository locally 
+# (for example, if your default branch started as master) so it matches platforms like GitHub or GitLab that default to main:
+
+--------------------------------------------------------------------
+git branch -M main
+--------------------------------------------------------------------
