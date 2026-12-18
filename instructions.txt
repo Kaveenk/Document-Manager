@@ -1,4 +1,5 @@
-=================== Instructions ===================
+========================================== Instructions ==========================================
+
 
 ===============================================================================================
 ====== 1. Go to the project folder
@@ -84,3 +85,93 @@ git remote add origin https://github.com/Kaveenk/Document-Manager.git
 
 # git push -u origin main uploads your local main branch commits to the origin remote repository 
 # and links your local main branch to track origin/main, so future pushes and pulls don't need the branch name repeated.
+
+-----------------------------------------------------------------------
+git push -u origin main
+-----------------------------------------------------------------------
+
+===============================================================================================
+====== 5. Initialize local uv environment
+===============================================================================================
+
+# uv init --python 3.14.3 initializes a new Python project in the current directory and configures 
+# it to use Python 3.14.3.
+-----------------------------------------------------------------------
+uv init --python 3.14.3
+-----------------------------------------------------------------------
+# Delete src file here
+
+# uv sync --python 3.14.3 creates/updates the project's virtual environment (.venv) 
+# using Python 3.14.3 and installs (or removes) packages so that the environment matches your project's pyproject.toml and uv.lock.
+-----------------------------------------------------------------------
+uc sync --python 3.14.3
+-----------------------------------------------------------------------
+
+# uv sync --python 3.14.3 --no-install-project creates or updates your .venv environment with 
+# Python 3.14.3 and installs all third-party dependencies from pyproject.toml / uv.lock, 
+# while skipping installation of your own local project package into that environment.
+-----------------------------------------------------------------------
+uv sync --python 3.14.3 --no-install-project
+-----------------------------------------------------------------------
+
+# Also add following configuration in pyproject.toml file. Otherwise we keep getting errors when we installed the new packages.
+# This is happened because we have deleted the src file.
+[tool.uv]
+package = false
+
+# Activate the virtual environment
+# From your project root (where .venv lives), run:
+-----------------------------------------------------------------------
+source .venv/bin/activate
+-----------------------------------------------------------------------
+
+# Add packages and dependencies (Always remember to add the version of the package)
+-----------------------------------------------------------------------
+uv add 'streamlit==1.55.0'
+-----------------------------------------------------------------------
+uv add 'pandas==2.3.3'
+-----------------------------------------------------------------------
+uv add --no-cache 'PyMuPDF==1.27.2.2' (# read the pdf and convert into images)
+-----------------------------------------------------------------------
+uv add 'pillow==12.1.1' (# getting data from bytes)
+-----------------------------------------------------------------------
+uv add 'python-dotenv==1.2.2'
+(# read key-value pairs from a local .env file and load them as environment variables into your Python application)
+-----------------------------------------------------------------------
+
++++++++++++++++++++++++++++++++++++++++++++++++++
+Recommended uv Workflow for Document-Manager
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1.Initialize as a non-packaged app
+Project root.
+Run uv init --python 3.14.3 --no-package 
+inside Document-Manager.Verification: Confirm pyproject.toml exists and no unwanted src/ package folder needs to be removed.
+
+2.Create .venv and lock Python 3.14.3
+Project root.
+Run uv sync --python 3.14.3
+(or uv venv --python 3.14.3 if you only want an empty environment first).
+Verification: Confirm .venv/ exists and uv run python --version prints Python 3.14.3.
+
+3.Add packages and sync
+Project root.Eg:
+Run uv add 'streamlit1.55.0'.
+Verification: Confirm streamlit1.55.0 appears in pyproject.toml and uv.lock, and uv run streamlit --version succeeds.
+
+4.Activate .venv (if desired)
+Optional shell activation
+Run source .venv/bin/activate in your MacBook terminal, or skip activation and use uv run streamlit run app.py.Verification: Your prompt shows (.venv) when activated.
+
+
+===============================================================================================
+====== 6. Add gitignore file/ then add commit & push
+===============================================================================================
+# First add .gitignore file
+
+# Then 
+-----------------------------------------------------------------------
+git add . && git commit -m 'adding dependency files and gitignore file'
+-----------------------------------------------------------------------
+git push origin main
+-----------------------------------------------------------------------

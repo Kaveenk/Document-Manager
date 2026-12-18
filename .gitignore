@@ -1,0 +1,17 @@
+# Virtual environments (uv)
+.venv/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+
+# Environment variables & secrets (API keys, credentials)
+.env
+.env.*
+!.env.example
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# macOS system files
+.DS_Store
