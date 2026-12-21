@@ -15,3 +15,7 @@ __pycache__/
 
 # macOS system files
 .DS_Store
+
+
+# Databse file
+*.db

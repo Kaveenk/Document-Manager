@@ -167,11 +167,68 @@ Run source .venv/bin/activate in your MacBook terminal, or skip activation and u
 ===============================================================================================
 ====== 6. Add gitignore file/ then add commit & push
 ===============================================================================================
+
 # First add .gitignore file
 
 # Then 
 -----------------------------------------------------------------------
 git add . && git commit -m 'adding dependency files and gitignore file'
 -----------------------------------------------------------------------
-git push origin main
+git push origin main or git push
 -----------------------------------------------------------------------
+
+===============================================================================================
+====== 7. Create app folder and include main.py (This is the industry standard)
+===============================================================================================
+
+# main.py file basically contains the streamlit code
+
+===============================================================================================
+====== 8. Create core folder and include services.py
+===============================================================================================
+
+# services.py include the functionality of upload, serch, analytics tabs fuctions
+
+===============================================================================================
+====== 9. Create database folder
+===============================================================================================
+
+# Create folder called db
+# Add database.py into it (Desigh the schema and add connections etc ...)
+
+
+===============================================================================================
+====== 10 . Create data folder
+===============================================================================================
+
+# Create folder called data
+# We save the .db file here
+# We are doing this to get rid of mixing db data and code with each other
+
+
+===============================================================================================
+====== 11 . Got to app folder and main.py to initialize the db from database.py
+===============================================================================================
+In main.py
+from db.database import init_db
+
+# Add init_db in between st.divider() and tabs(Initializing db can take some time)
+
+
+===============================================================================================
+====== 12 . Add projec root as sys.path
+===============================================================================================
+import os
+import sys
+
+# os.path.dirname(__file__) # app (Give the current folder/directory name of this file(which is main.py))
+# os.path.join(os.path.dirname(__file__), '..') # gives the parent directory (Document-Manager)
+# base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+# sys.path.append(base_dir)
+
+__file__ is a special variable holding the path to the currently executing script (e.g., Document-Manager/app/main.py).
+
+===============================================================================================
+====== 13 . Add .db file into gitignore
+===============================================================================================
+i
